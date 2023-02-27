@@ -1,5 +1,4 @@
 #define CURL_STATICLIB
-//×ÒÎ ÒÎ ÍÅ ÒÎ Ñ ÖÅÍÀÌÈ
 #include <iostream>
 #include<curl\curl.h>
 #include<vector>
@@ -52,8 +51,6 @@ string find_Steam_rate(string page) {
 	if (start != -1 || finish != -1) {
 		res = page.substr(start + 7, finish - start - 7);
 	}
-
-
 	if (start != -1 && finish == -1) {
 		if (res.find("No user reviews") != -1)
 			res = "No user reviews";
@@ -68,9 +65,6 @@ string find_Steam_name(string page) {
 	int finish;
 	start = page.find("<div id=\"appHubAppName\" class=\"apphub_AppName\">");
 	finish = page.find("</div>", start);
-	//cout << page;
-	//start = page.find("<title>");
-	//finish = page.find("on Steam");
 	string res;
 	if (start != -1 || finish != -1) {
 		//res = page.substr(start + 7, finish - start - 7);
@@ -223,10 +217,7 @@ string GetqubicLink(string source) {
 
 	}
 	res = "https://cubiq.ru/gametime/" + link;
-	//cout << res;
 	return res;
-
-
 }
 
 
@@ -247,15 +238,15 @@ vector<string> parsecubiq(string source)
 	string partansw = page.substr(start);
 	start = partansw.find(".");
 	partansw = partansw.substr(start);
-	finish = partansw.find("‡");
-	//÷àñîâ ìîæåò áûòü áîëüøå 2õ
+	finish = partansw.find("â€¡");
+	//Ã·Ã Ã±Ã®Ã¢ Ã¬Ã®Ã¦Ã¥Ã² Ã¡Ã»Ã²Ã¼ Ã¡Ã®Ã«Ã¼Ã¸Ã¥ 2Ãµ
 	string length1 = partansw.substr(51, finish - 53);
 	length1.append(" h. ");
 	length1.append(partansw.substr(finish + 3, 2));
 	length1.append(" min. ");
-	start = partansw.find("°", 112);
+	start = partansw.find("Â°", 112);
 	partansw = partansw.substr(start + 1);
-	finish = partansw.find("‡");
+	finish = partansw.find("â€¡");
 	string length2 = partansw.substr(0, finish-2);
 	length2.append(" h. ");
 	length2.append(partansw.substr(finish + 3, 2));

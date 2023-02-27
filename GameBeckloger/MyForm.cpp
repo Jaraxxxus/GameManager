@@ -25,20 +25,14 @@ using  namespace System::Data::OleDb;
 
 String^ GameManager::MyForm::GetLink(String^ DBName, String^ id)
 {
-
-
-
 	String^ url = "";
 	String^ connectionString = "provider=Microsoft.Jet.OLEDB.4.0;Data Source = " + DBName;
 	OleDbConnection^ dbConnection = gcnew OleDbConnection(connectionString);
 
-	//запрос
-	dbConnection->Open();//соединение
+	dbConnection->Open();
 	String^ query = "SELECT URL FROM [MyBD] WHERE ID = " + id;
 	OleDbCommand^ dbComand = gcnew OleDbCommand(query, dbConnection);
-	OleDbDataReader^ dbReader = dbComand->ExecuteReader();//читаю данные
-
-
+	OleDbDataReader^ dbReader = dbComand->ExecuteReader();//Г·ГЁГІГ Гѕ Г¤Г Г­Г­Г»ГҐ
 	if (dbReader->HasRows == false) {
 		MessageBox::Show("data reading error!", "Error!", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	}
@@ -46,7 +40,6 @@ String^ GameManager::MyForm::GetLink(String^ DBName, String^ id)
 		while (dbReader->Read()) {
 			url = dbReader["URL"]->ToString();
 		}
-
 	}
 	dbReader->Close();
 	dbConnection->Close();
@@ -57,15 +50,13 @@ String^ GameManager::MyForm::GetLink(String^ DBName, String^ id)
 
 void GameManager::MyForm::readDB(String^ DBName)
 {
-	
 	String^ connectionString = "provider=Microsoft.Jet.OLEDB.4.0;Data Source = " + DBName;
 	OleDbConnection^ dbConnection = gcnew OleDbConnection(connectionString);
 	
-	//запрос
-	dbConnection->Open();//соединение
+	dbConnection->Open();
 	String^ query = "SELECT * FROM [MyBD] ";
 	OleDbCommand^ dbComand = gcnew OleDbCommand(query, dbConnection);
-	OleDbDataReader^ dbReader = dbComand->ExecuteReader();//читаю данные
+	OleDbDataReader^ dbReader = dbComand->ExecuteReader();
 
 	if (dbReader->HasRows == false) {
 		MessageBox::Show("data reading error!", "Error!", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -79,7 +70,7 @@ void GameManager::MyForm::readDB(String^ DBName)
 	}
 	dbReader->Close();
 	dbConnection->Close();
-    saveBD(ConvertToString(DBName));
+    	saveBD(ConvertToString(DBName));
 	return;
 }
 
@@ -94,29 +85,24 @@ System::Void GameManager::MyForm::buttonDell_Click(System::Object^ sender, Syste
 		selectedRowIndex = dataGridView1->SelectedCells[0]->RowIndex;
 	}
 	else if (dataGridView1->SelectedRows->Count != 1) {
-		MessageBox::Show("выберите одну строку!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("ГўГ»ГЎГҐГ°ГЁГІГҐ Г®Г¤Г­Гі Г±ГІГ°Г®ГЄГі!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
-	
-
 	
 	if (dataGridView1->Rows[selectedRowIndex]->Cells[0]->Value == nullptr)
 	{
-		MessageBox::Show("Выбранная вами строка пуста", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("Г‚Г»ГЎГ°Г Г­Г­Г Гї ГўГ Г¬ГЁ Г±ГІГ°Г®ГЄГ  ГЇГіГ±ГІГ ", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 
-	
 	String^ id = dataGridView1->Rows[selectedRowIndex]->Cells[0]->Value->ToString();
 
-
 	if (deleteFromDB(getDB(),ConvertToString(id)))
-		MessageBox::Show("Что то пошло не так!", "ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("Г—ГІГ® ГІГ® ГЇГ®ГёГ«Г® Г­ГҐ ГІГ ГЄ!", "Г®ГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	else {
-		MessageBox::Show("Строка успешно удалена!", "Готово!", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		MessageBox::Show("Г‘ГІГ°Г®ГЄГ  ГіГ±ГЇГҐГёГ­Г® ГіГ¤Г Г«ГҐГ­Г !", "ГѓГ®ГІГ®ГўГ®!", MessageBoxButtons::OK, MessageBoxIcon::Information);
 		dataGridView1->Rows->RemoveAt(selectedRowIndex);
 	}
-
 	return System::Void();
 }
 
@@ -125,7 +111,7 @@ System::Void GameManager::MyForm::buttonDell_Click(System::Object^ sender, Syste
 System::Void GameManager::MyForm::buttonAdd_Click(System::Object^ sender, System::EventArgs^ e)
 {
 	if (!isOpen) {
-		MessageBox::Show("Сначало откройте БД!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("Г‘Г­Г Г·Г Г«Г® Г®ГІГЄГ°Г®Г©ГІГҐ ГЃГ„!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 	String^ link = textBox1->Text;
@@ -133,17 +119,17 @@ System::Void GameManager::MyForm::buttonAdd_Click(System::Object^ sender, System
 	std::string strlink = ConvertToString(link);
 
 	if (strlink.find("https://store.steampowered.com/app/") == -1)
-		MessageBox::Show("Невалидная ссылка Steam!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("ГЌГҐГўГ Г«ГЁГ¤Г­Г Гї Г±Г±Г»Г«ГЄГ  Steam!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	else {
 		vector<string> parseres = parseall(strlink);
 		if (parseres[0] == "-1") {
 
-			MessageBox::Show("Невалидная ссылка Steam, залогиньтесь в Steam в браузере по умолчанию и повторите попытку", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("ГЌГҐГўГ Г«ГЁГ¤Г­Г Гї Г±Г±Г»Г«ГЄГ  Steam, Г§Г Г«Г®ГЈГЁГ­ГјГІГҐГ±Гј Гў Steam Гў ГЎГ°Г ГіГ§ГҐГ°ГҐ ГЇГ® ГіГ¬Г®Г«Г·Г Г­ГЁГѕ ГЁ ГЇГ®ГўГІГ®Г°ГЁГІГҐ ГЇГ®ГЇГ»ГІГЄГі", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 		if (parseres[0] == "-2") {
 
-			MessageBox::Show("Неполная ссылка Steam", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("ГЌГҐГЇГ®Г«Г­Г Гї Г±Г±Г»Г«ГЄГ  Steam", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 		int signal;
@@ -152,17 +138,15 @@ System::Void GameManager::MyForm::buttonAdd_Click(System::Object^ sender, System
 
 
 		}
-		catch (OleDbException^ ex) // обработчик исключений типа const char*
+		catch (OleDbException^ ex) // Г®ГЎГ°Г ГЎГ®ГІГ·ГЁГЄ ГЁГ±ГЄГ«ГѕГ·ГҐГ­ГЁГ© ГІГЁГЇГ  const char*
 		{
-			MessageBox::Show("Данная страница уже добавлена", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("Г„Г Г­Г­Г Гї Г±ГІГ°Г Г­ГЁГ¶Г  ГіГ¦ГҐ Г¤Г®ГЎГ ГўГ«ГҐГ­Г ", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
-		if (signal == 1) MessageBox::Show("Что то пошло не так!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
-		else MessageBox::Show("Добавлено", "Готово!", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		if (signal == 1) MessageBox::Show("Г—ГІГ® ГІГ® ГЇГ®ГёГ«Г® Г­ГҐ ГІГ ГЄ!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		else MessageBox::Show("Г„Г®ГЎГ ГўГ«ГҐГ­Г®", "ГѓГ®ГІГ®ГўГ®!", MessageBoxButtons::OK, MessageBoxIcon::Information);
 		dataGridView1->Rows->Clear();
 		readDB(curDB);
-		
-
 	}
 	return;
 }
@@ -170,14 +154,14 @@ System::Void GameManager::MyForm::buttonAdd_Click(System::Object^ sender, System
 System::Void GameManager::MyForm::buttonOpen_Click(System::Object^ sender, System::EventArgs^ e)
 {
 	if (!isOpen) {
-		MessageBox::Show("Сначало откройте БД!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("Г‘Г­Г Г·Г Г«Г® Г®ГІГЄГ°Г®Г©ГІГҐ ГЃГ„!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 	int selectedrowindex = -1;
 	if (dataGridView1->SelectedRows->Count == 0 && dataGridView1->SelectedCells->Count == 1) {
 		 selectedrowindex = dataGridView1->SelectedCells[0]->RowIndex;
 	}else if (dataGridView1->SelectedRows->Count != 1) {
-		MessageBox::Show("выберите одну строку!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("ГўГ»ГЎГҐГ°ГЁГІГҐ Г®Г¤Г­Гі Г±ГІГ°Г®ГЄГі!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 
@@ -199,7 +183,7 @@ System::Void GameManager::MyForm::buttonOpen_Click(System::Object^ sender, Syste
 	if (url.find("store.steampowered.com") !=-1) {
 		system(url.c_str());
 	}
-	else MessageBox::Show("Bad Steam link", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+	else MessageBox::Show("Bad Steam link", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	//ShellExecute(NULL, TEXT("open"), url, NULL, NULL, SW_SHOWNORMAL);
 	return;
 }
@@ -241,12 +225,12 @@ System::Void GameManager::MyForm::MyForm_Load(System::Object^ sender, System::Ev
 				"Source: " + ex->Errors[i]->Source + "\n" +
 				"SQLState: " + ex->Errors[i]->SQLState + "\n";
 		}
-		MessageBox::Show(errorMessages, "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show(errorMessages, "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 	
 	isOpen = 1;
-	//MessageBox::Show("Не удалось найти myDB.mdb в данной папке", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+	//MessageBox::Show("ГЌГҐ ГіГ¤Г Г«Г®Г±Гј Г­Г Г©ГІГЁ myDB.mdb Гў Г¤Г Г­Г­Г®Г© ГЇГ ГЇГЄГҐ", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 	return;
 }
 
@@ -257,56 +241,17 @@ System::Void GameManager::MyForm::MyForm_Load(System::Object^ sender, System::Ev
 
 System::Void GameManager::MyForm::CreateBD_Click(System::Object^ sender, System::EventArgs^ e)
 {
-
-
+	//TODO
 	system("start https://github.com/Jaraxxxus/GameManager/raw/main/myDB.mdb");
-	MessageBox::Show("Используйте этот файл как БД", "Инфо!", MessageBoxButtons::OK, MessageBoxIcon::Information);
+	MessageBox::Show("Г€Г±ГЇГ®Г«ГјГ§ГіГ©ГІГҐ ГЅГІГ®ГІ ГґГ Г©Г« ГЄГ ГЄ ГЃГ„", "Г€Г­ГґГ®!", MessageBoxButtons::OK, MessageBoxIcon::Information);
 
-
-
-
-
-
-	String^ FileName = "";
-
-
-
-
-
-
-
-	       
-	/*saveFileDialogSearch->Filter = "MDB|*.mdb";
-	if (saveFileDialogSearch->ShowDialog() == Windows::Forms::DialogResult::OK) {
-		FileName = saveFileDialogSearch->FileName;
-
-		//-------------------------------using curl. Breaks the file
-		//DownloadBD(ConvertToString(FileName));
-		//-------------------------------------
-
-
-		
-		HMODULE handle = GetModuleHandle(NULL);
-		HRSRC rc = FindResource(handle, MAKEINTRESOURCE(BD), MAKEINTRESOURCE(BDfile));
-		HGLOBAL rcData = LoadResource(handle, rc);
-		DWORD size = SizeofResource(handle, rc);
-		const char* data = static_cast<const char*>(LockResource(rcData));
-		std::string result;
-		result.assign(data, size);
-		std::ofstream out(ConvertToString(FileName)); //output file
-		if (out.is_open())
-		{
-				out << result;	
-		}
-		 //using properties, breaks the file too
-	}*/
-	
+	String^ FileName = "";	
 }
 
 System::Void GameManager::MyForm::buttonrefresh_Click(System::Object^ sender, System::EventArgs^ e)
 {
 	if (!isOpen) {
-		MessageBox::Show("Сначало откройте БД!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("Г‘Г­Г Г·Г Г«Г® Г®ГІГЄГ°Г®Г©ГІГҐ ГЃГ„!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 
@@ -315,7 +260,7 @@ System::Void GameManager::MyForm::buttonrefresh_Click(System::Object^ sender, Sy
 		selectedrowindex = dataGridView1->SelectedCells[0]->RowIndex;
 	}
 	else if (dataGridView1->SelectedRows->Count != 1) {
-		MessageBox::Show("выберите одну строку!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		MessageBox::Show("ГўГ»ГЎГҐГ°ГЁГІГҐ Г®Г¤Г­Гі Г±ГІГ°Г®ГЄГі!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		return;
 	}
 
@@ -331,13 +276,8 @@ System::Void GameManager::MyForm::buttonrefresh_Click(System::Object^ sender, Sy
 	string url = ConvertToString(Surl);
 	vector<string> parseres = parseall(url);
 	signal = updateDB(parseres, url, ConvertToString(curDB), ConvertToString(id));
-	if (signal == 1) MessageBox::Show("Что то пошло не так!", "Ошибка!", MessageBoxButtons::OK, MessageBoxIcon::Error);
-	else MessageBox::Show("Обновлено", "Готово!", MessageBoxButtons::OK, MessageBoxIcon::Information);
+	if (signal == 1) MessageBox::Show("Г—ГІГ® ГІГ® ГЇГ®ГёГ«Г® Г­ГҐ ГІГ ГЄ!", "ГЋГёГЁГЎГЄГ !", MessageBoxButtons::OK, MessageBoxIcon::Error);
+	else MessageBox::Show("ГЋГЎГ­Г®ГўГ«ГҐГ­Г®", "ГѓГ®ГІГ®ГўГ®!", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	dataGridView1->Rows->Clear();
 	readDB(curDB);
 }
-
-
-
-
-
